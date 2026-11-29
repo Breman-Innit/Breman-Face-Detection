@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BremanAI | Face Detection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="/" class="brand">
+            <span class="brand-mark">B</span>
+            <span>Breman<span class="brand-light">AI</span></span>
+        </a>
+
+        <div class="header-label">
+            <span class="status-dot"></span> Face Detection System
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <p class="eyebrow">COMPUTER VISION</p>
+            <h1>Face Detection</h1>
+            <p class="intro-description">
+                Upload an image to detect and identify faces using our Ultralytics-powered detection system.
+            </p>
+        </section>
+
+        <section class="upload-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Upload image</h2>
+                    <p>Select an image to begin detection.</p>
+                </div>
+                <span class="step-label">01 / UPLOAD</span>
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+
+                <input type="file" id="imageInput" accept="image/*" hidden>
+
+                <div id="uploadMessage" class="upload-message">
+                    <div class="upload-icon">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 16V4"/>
+                            <path d="m7 9 5-5 5 5"/>
+                            <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/>
+                        </svg>
+                    </div>
+
+                    <h3>Drop your image here</h3>
+                    <p>or browse files from your device</p>
+
+                    <button type="button" id="browseButton">
+                        Browse images
+                    </button>
+
+                    <span class="file-note">Supports JPG, PNG and other image formats</span>
+                </div>
+
+                <img id="imagePreview" alt="Selected image preview" hidden>
+
+            </div>
+
+            <button type="button" id="detectButton" disabled>
+                Detect faces
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <p id="statusMessage" role="status"></p>
+
+        </section>
+
+        <section class="results-card" id="resultsCard" hidden>
+            <div class="section-heading">
+                <div>
+                    <h2>Detection results</h2>
+                    <p>Analysis returned by the detection model.</p>
+                </div>
+                <span class="step-label">02 / RESULTS</span>
+            </div>
+
+            <div id="results"></div>
+        </section>
+
+        <section class="info-note">
+            <span class="info-mark">i</span>
+            <p>
+                Images are analysed using a hosted Ultralytics computer vision model.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>© 2026 BremanAI</span>
+        <span>Powered by Ultralytics</span>
+    </footer>
+
+    <script src="/script.js"></script>
+
+</body>
+
+</html>
