@@ -42,8 +42,10 @@ function Preview({ file, previewUrl, detections, imageDimensions, onRemove }) {
   return <div className="preview-card">
     <div className="preview-heading"><div><span className="eyebrow">Image preview</span><p>{file.name}</p></div><button className="icon-button" onClick={onRemove} type="button" aria-label="Remove image"><Icon name="close" size={18} /></button></div>
     <div className="image-stage">
-      <img src={previewUrl} alt="Selected image for face detection" />
-      {imageDimensions.width > 0 && detections.map((detection, index) => <div className="bounding-box" key={`${detection.x1}-${detection.y1}-${index}`} style={{ left: `${(detection.x1 / imageDimensions.width) * 100}%`, top: `${(detection.y1 / imageDimensions.height) * 100}%`, width: `${((detection.x2 - detection.x1) / imageDimensions.width) * 100}%`, height: `${((detection.y2 - detection.y1) / imageDimensions.height) * 100}%` }}><span>{detection.name || `Detection ${String(index + 1).padStart(2, '0')}`}</span></div>)}
+      <div className="image-frame">
+        <img src={previewUrl} alt="Selected image for face detection" />
+        {imageDimensions.width > 0 && detections.map((detection, index) => <div className="bounding-box" key={`${detection.x1}-${detection.y1}-${index}`} style={{ left: `${(detection.x1 / imageDimensions.width) * 100}%`, top: `${(detection.y1 / imageDimensions.height) * 100}%`, width: `${((detection.x2 - detection.x1) / imageDimensions.width) * 100}%`, height: `${((detection.y2 - detection.y1) / imageDimensions.height) * 100}%` }}><span>{detection.name || `Detection ${String(index + 1).padStart(2, '0')}`}</span></div>)}
+      </div>
     </div>
     {detections.length > 0 && <div className="detection-summary"><span className="summary-check"><Icon name="check" size={15} /></span><span>{detections.length} {detections.length === 1 ? 'face' : 'faces'} detected</span><span className="summary-divider" /><span>{detections.some((detection) => detection.confidence !== null) ? 'Confidence available' : 'Coordinates available'}</span></div>}
   </div>
