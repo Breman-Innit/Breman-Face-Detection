@@ -2,6 +2,8 @@ const imageInput = document.getElementById("imageInput");
 const uploadArea = document.getElementById("uploadArea");
 const browseButton = document.getElementById("browseButton");
 const imagePreview = document.getElementById("imagePreview");
+const imageStage = document.getElementById("imageStage");
+const boundingBoxes = document.getElementById("boundingBoxes");
 const uploadMessage = document.getElementById("uploadMessage");
 const detectButton = document.getElementById("detectButton");
 const statusMessage = document.getElementById("statusMessage");
@@ -42,7 +44,9 @@ function displayImage(file) {
 
     imagePreview.src = imageURL;
     imagePreview.hidden = false;
+    imageStage.hidden = false;
     uploadMessage.hidden = true;
+    clearBoundingBoxes();
 
     detectButton.disabled = false;
     statusMessage.textContent = "Image ready for detection.";
@@ -109,6 +113,7 @@ detectButton.addEventListener("click", async() => {
 // Display prediction information
 function displayResults(data) {
     results.innerHTML = "";
+    clearBoundingBoxes();
 
     const images = data.images || [];
 
@@ -119,6 +124,7 @@ function displayResults(data) {
     }
 
     const detections = images.flatMap(image => image.results || []);
+    drawBoundingBoxes(detections);
 
     if (detections.length === 0) {
         results.textContent = "No faces detected in this image.";
@@ -140,4 +146,52 @@ function displayResults(data) {
     }
 
     resultsCard.hidden = false;
+}
+
+function drawBoundingBoxes(detections) {
+    if (!imagePreview.complete || !imagePreview.naturalWidth) {
+        imagePreview.addEventListener("load", () => drawBoundingBoxes(detections), { once: true });
+        return;
+    }
+
+    boundingBoxes.width = imagePreview.naturalWidth;
+    boundingBoxes.height = imagePreview.naturalHeight;
+    const context = boundingBoxes.getContext("2d");
+    const displayWidth = imagePreview.clientWidth || imagePreview.naturalWidth;
+    context.lineWidth = Math.max(2, imagePreview.naturalWidth / displayWidth * 3);
+    context.strokeStyle = "#ff3b30";
+
+    detections.forEach((detection) => {
+        const coordinates = getBoxCoordinates(detection);
+        if (!coordinates) return;
+
+        const { x1, y1, x2, y2 } = coordinates;
+        context.strokeRect(x1, y1, x2 - x1, y2 - y1);
+    });
+}
+
+function clearBoundingBoxes() {
+    boundingBoxes.width = 0;
+    boundingBoxes.height = 0;
+}
+
+function getBoxCoordinates(detection) {
+    if (!detection || typeof detection !== "object") return null;
+    const box = detection.box || detection.bbox || detection;
+    if (!box) return null;
+
+    let coordinates;
+    if (Array.isArray(box.xyxy) && box.xyxy.length >= 4) {
+        coordinates = box.xyxy.slice(0, 4);
+    } else if (Array.isArray(box) && box.length >= 4) {
+        coordinates = box.slice(0, 4);
+    } else if (["x1", "y1", "x2", "y2"].every((key) => box[key] !== undefined)) {
+        coordinates = [box.x1, box.y1, box.x2, box.y2];
+    } else if (["x", "y", "width", "height"].every((key) => box[key] !== undefined)) {
+        coordinates = [box.x, box.y, Number(box.x) + Number(box.width), Number(box.y) + Number(box.height)];
+    }
+
+    if (!coordinates) return null;
+    const [x1, y1, x2, y2] = coordinates.map(Number);
+    return [x1, y1, x2, y2].every(Number.isFinite) ? { x1, y1, x2, y2 } : null;
 }

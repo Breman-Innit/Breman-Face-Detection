@@ -9,20 +9,20 @@ from dotenv import load_dotenv
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
-# Frontend directory
-FRONTEND_DIR = os.path.join(BASE_DIR, "..", "frontend")
+# Public frontend assets
+PUBLIC_DIR = os.path.join(BASE_DIR, "..", "public")
 
 # Create Flask application
 app = Flask(
     __name__,
-    static_folder=FRONTEND_DIR,
+    static_folder=PUBLIC_DIR,
     static_url_path=""
 )
 
 
 @app.route("/")
 def home():
-    return send_from_directory(FRONTEND_DIR, "index.html")
+    return send_from_directory(PUBLIC_DIR, "index.html")
 
 
 @app.route("/api/predict", methods=["POST"])

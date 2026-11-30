@@ -70,7 +70,10 @@
                     <span class="file-note">Supports JPG, PNG and other image formats</span>
                 </div>
 
-                <img id="imagePreview" alt="Selected image preview" hidden>
+                <div id="imageStage" class="image-preview-stage" hidden>
+                    <img id="imagePreview" alt="Selected image preview" hidden>
+                    <canvas id="boundingBoxes" aria-hidden="true"></canvas>
+                </div>
 
             </div>
 
